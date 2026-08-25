@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Thanks - Survey</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .result-box { margin-top: 20px; line-height: 1.8; font-size: 15px; }
+    .result-item { margin-bottom: 8px; }
+    .result-item span.label { font-weight: bold; display: inline-block; width: 220px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">
+    <img src="img/murach.png" alt="Murach Logo">
+  </div>
+
+  <h1>Thanks for joining our survey!</h1>
+  <p class="intro">Here is the information that you entered:</p>
+
+  <div class="result-box">
+    <div class="result-item"><span class="label">First Name:</span> <span id="res-firstName"></span></div>
+    <div class="result-item"><span class="label">Last Name:</span> <span id="res-lastName"></span></div>
+    <div class="result-item"><span class="label">Email:</span> <span id="res-email"></span></div>
+    <div class="result-item"><span class="label">Date of Birth:</span> <span id="res-dob"></span></div>
+    <div class="result-item"><span class="label">Heard about us via:</span> <span id="res-hear"></span></div>
+    <div class="result-item"><span class="label">Receive announcements:</span> <span id="res-announcements"></span></div>
+    <div class="result-item"><span class="label">Contact method:</span> <span id="res-contact"></span></div>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  document.getElementById('res-firstName').textContent = params.get('firstName') || '';
+  document.getElementById('res-lastName').textContent = params.get('lastName') || '';
+  document.getElementById('res-email').textContent = params.get('email') || '';
+  document.getElementById('res-dob').textContent = params.get('dob') || '';
+  document.getElementById('res-hear').textContent = params.get('hear') || '';
+
+  const announcements = params.getAll('announcements').join(' | ');
+  document.getElementById('res-announcements').textContent = announcements || 'No selection';
+
+  document.getElementById('res-contact').textContent = params.get('contact') || '';
+</script>
+</body>
+</html>

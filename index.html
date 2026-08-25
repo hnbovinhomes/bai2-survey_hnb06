@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Survey</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+  <!-- Logo -->
+  <div class="logo">
+    <img src="img/murach.png" alt="murach Logo">
+  </div>
+
+  <!-- Tiêu đề -->
+  <h1>Survey</h1>
+  <p class="intro">If you have a moment, we'd appreciate it if you would fill out this survey.</p>
+
+  <!-- Form chuyển dữ liệu sang thanks.html -->
+  <form action="thanks.html" method="get">
+    <h2>Your information:</h2>
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" name="firstName">
+    </div>
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName" name="lastName">
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+    </div>
+    <div class="form-group">
+      <label for="dob">Date of Birth</label>
+      <input type="text" id="dob" name="dob">
+    </div>
+
+    <h2>How did you hear about us?</h2>
+    <div class="radio-group">
+      <label><input type="radio" name="hear" value="Search engine" checked> Search engine</label>
+      <label><input type="radio" name="hear" value="Word of mouth"> Word of mouth</label>
+      <label><input type="radio" name="hear" value="Social Media"> Social Media</label>
+      <label><input type="radio" name="hear" value="Other"> Other</label>
+    </div>
+
+    <h2>Would you like to receive announcements about new CDs and special offers?</h2>
+    <div class="checkbox-group">
+      <label><input type="checkbox" name="announcements" value="YES, I'd like that."> YES, I'd like that.</label>
+      <label><input type="checkbox" name="announcements" value="YES, please send me email announcements."> YES, please send me email announcements.</label>
+    </div>
+
+    <div class="form-group contact-group">
+      <label for="contact">Please contact me by:</label>
+      <select id="contact" name="contact">
+        <option value="Email or postal mail">Email or postal mail</option>
+        <option value="Email">Email</option>
+        <option value="Postal mail">Postal mail</option>
+      </select>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+</body>
+</html>
